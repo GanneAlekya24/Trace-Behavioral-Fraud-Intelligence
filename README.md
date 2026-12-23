@@ -1,4 +1,4 @@
-# TRACE: Behavioral Fraud Intelligence (Team TRIMITRA)
+# TRACE: Behavioral Fraud Intelligence 
 
 Human-in-the-loop fraud platform: behavior + graph + ML scores, ranked cases, investigator feedback.
 TRACE never blocks a transaction automatically.
