@@ -45,13 +45,7 @@ trace/
   prototype/                earlier pitch PoC (kept for reference)
 ```
 
-## Design choices
-- **No Neo4j:** nothing read the graph back from it; NetworkX in Python computes all graph features. Saves ~1.2 GB of memory.
-- **No MLflow:** every model version is saved in its own folder in `models/` with its scorecard (`evaluation.json`) and
-  settings (`metadata.json`); `python -m app.detection.cli models` compares them. One less service to run.
-- **Groq instead of Anthropic** for the AI agents, because it has a free plan.
-- **No Live demo page and no model page in the website** (the team's choice); demo attacks are sent from the terminal.
-- **Charts are kept to the case and customer pages**; new pages use tables.
+
 
 ## Generate the simulated bank data
 ```
