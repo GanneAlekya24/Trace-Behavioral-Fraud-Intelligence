@@ -29,15 +29,15 @@ trace/
   docker-compose.yml        everything: postgres, redpanda, migrate, ingest, scorer, trainer, api, web
   .env.example              copy to .env
   backend/app/
-    simulator/              Phase 1: synthetic data, live replay, demo attacks (cli: attack / clear-demo)
-    ingest/                 Phase 2: stream consumer -> Postgres (schemas in backend/alembic)
-    detection/              Phase 3: profiles, graph features, LightGBM+SHAP, rules, 0-100 score;
+    simulator/              synthetic data, live replay, demo attacks (cli: attack / clear-demo)
+    ingest/                 stream consumer -> Postgres (schemas in backend/alembic)
+    detection/              profiles, graph features, LightGBM+SHAP, rules, 0-100 score;
                             tuning.py (alert threshold), trainer.py (retraining worker)
-    auth/                   Phase 4: users, passwords, login tokens
-    cases/                  Phase 4: groups alerts into ranked cases as they arrive
-    agents/                 Phase 5: investigate.py + tools.py (investigation agent), triage.py (fraud rings),
+    auth/                   users, passwords, login tokens
+    cases/                  groups alerts into ranked cases as they arrive
+    agents/                 investigate.py + tools.py (investigation agent), triage.py (fraud rings),
                             patterns.py (pattern discovery agent + approved patterns as a signal)
-    feedback/               Phase 6: confirmed cases become fraud labels; model version comparison
+    feedback/               confirmed cases become fraud labels; model version comparison
     api/                    FastAPI; privacy.py masks personal data by role
   backend/tests/            pytest (backend) + ui/ (browser tests of key screens)
   frontend/                 Next.js + Tailwind + shadcn/ui
@@ -45,7 +45,7 @@ trace/
   prototype/                earlier pitch PoC (kept for reference)
 ```
 
-## What was decided against the original plan, and why
+## Design choices
 - **No Neo4j:** nothing read the graph back from it; NetworkX in Python computes all graph features. Saves ~1.2 GB of memory.
 - **No MLflow:** every model version is saved in its own folder in `models/` with its scorecard (`evaluation.json`) and
   settings (`metadata.json`); `python -m app.detection.cli models` compares them. One less service to run.
@@ -53,19 +53,19 @@ trace/
 - **No Live demo page and no model page in the website** (the team's choice); demo attacks are sent from the terminal.
 - **Charts are kept to the case and customer pages**; new pages use tables.
 
-## Phase 1: run it
+## Generate the simulated bank data
 ```
 cd backend
 pip install -r requirements.txt
 python -m pytest -q                                   # all tests
 python -m app.simulator.cli generate --out ../data    # ~10 s, 5,000 customers, 180 days
 python -m app.simulator.cli replay --data ../data --sink stdout --speed 0 --limit 5
-python -m app.simulator.cli replay --data ../data --sink kafka --speed 3600   # needs Phase 2 running
+python -m app.simulator.cli replay --data ../data --sink kafka --speed 3600   # needs the stream running (next section)
 ```
 Files written to `data/`: customers, accounts, devices, merchants, transactions (what the bank sees),
 ground_truth (answers, evaluation only), fraud_entities (mules, attacker devices/IPs), manifest.json.
 
-## Phases 2 and 3: run it
+## Start TRACE, load the data and train the model
 First time (about 25 minutes, mostly waiting). Copy `.env.example` to `.env` first.
 ```
 docker compose up -d --build          # databases, stream, table creation, ingest, scorer, api
@@ -87,18 +87,18 @@ TEST_POSTGRES_URL=postgresql+psycopg://trace:trace@localhost:5432/trace_test pyt
 ```
 PowerShell: run `$env:TEST_POSTGRES_URL="postgresql+psycopg://trace:trace@localhost:5432/trace_test"` first, then pytest.
 
-## Phase 4: web app
+## Website and sign-in
 Set `JWT_SECRET` and `DEMO_PASSWORD` in `.env` first (`.env.example` explains both).
 ```
 docker compose up -d --build
 cd backend
 python -m app.auth.cli seed-demo      # users: analyst, senior, admin (all use DEMO_PASSWORD)
 ```
-Open http://localhost:3000. Every API endpoint except `/health` and login now needs a sign-in; in http://localhost:8000/docs,
+Open http://localhost:3000. Every API endpoint except `/health` and login needs a sign-in; in http://localhost:8000/docs,
 call `/api/auth/login`, then paste the `access_token` into **Authorize**.
 Roles are a ladder: analyst < senior investigator < admin. To work on the pages: `cd frontend && npm run dev` (stop the `web` container first).
 
-## Phase 5 setup: AI key and live demo attacks
+## AI key and live demo attacks
 Get a free key at https://console.groq.com, set `GROQ_API_KEY` in `.env`, then `docker compose up -d`. Open a case and click **Ask the AI assistant**.
 The report summarises evidence, innocent explanations and next steps. It only advises and cannot change a case.
 Case evidence is sent to Groq without the customer's name or phone number. Very large cases are shortened to their riskiest alerts. Everything else works without a key.
@@ -114,7 +114,7 @@ docker compose exec api python -m app.simulator.cli attack --kind normal        
 docker compose exec api python -m app.simulator.cli clear-demo                   # remove them all again
 ```
 
-## Phase 5: the three AI agents
+## The three AI agents
 - **Investigation agent** (case page, "Ask the AI assistant"): the AI picks which tools to use (case alerts, customer
   profile, payment history, network, similar past cases, legacy rule hits). TRACE runs them and the AI writes a report in
   which every evidence point names the tool it came from. Made-up transaction ids or tools are removed. Needs `GROQ_API_KEY`.
@@ -124,7 +124,7 @@ docker compose exec api python -m app.simulator.cli clear-demo                  
   type explains (HDBSCAN clustering) into "emerging pattern" cards. With a Groq key the AI writes each card's title from
   counted facts only. `python -m app.detection.cli patterns` runs it from the terminal.
 
-## Phase 6: learn from decisions
+## Learning from investigators' decisions
 - **Decisions become labels:** confirming a case labels its alerted payments as fraud.
 - **Retraining:** admin > Settings > "Retrain now", or turn on weekly retraining. The `trainer` container trains a new
   version (about 7 minutes), saves it in `models/`, then looks for new patterns. The scorer switches to it by itself.
@@ -137,13 +137,13 @@ docker compose exec api python -m app.simulator.cli clear-demo                  
   often each of the 12 rules is right.
 - Labels count for training only if the alerts are before 29 September 2026 (later data is kept for testing).
 
-## Phase 7: production hardening
+## Security, privacy and tests
 - **Audit log** (admin > Activity log): every decision, AI report, pattern decision, settings change, retraining and demo attack.
 - **PII masking by role:** analysts see phone numbers as `XXXXXX1234` and no income; senior investigators and admins see
   everything. Done in the API, so hidden values never reach an analyst's browser. The AI never gets names or phone numbers.
 - **Roles:** analyst (investigate, decide open cases), senior investigator (+ close escalated cases, approve patterns,
   see personal data), admin (+ settings, retraining, users, activity log).
-- **Tests:** backend `pytest` (91 tests, see Phases 2 and 3); browser tests of key screens in `backend/tests/ui`
+- **Tests:** backend `pytest` (91 tests, see "Start TRACE" above for the test database); browser tests of key screens in `backend/tests/ui`
   (run with TRACE running: `TRACE_UI_URL=http://localhost:3000 python -m pytest tests/ui`, needs `pip install playwright pytest-playwright`).
 
 ## Demo script (about 8 minutes)
