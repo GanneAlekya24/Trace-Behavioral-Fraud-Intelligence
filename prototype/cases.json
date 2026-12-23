@@ -1,0 +1,675 @@
+{
+ "metrics": {
+  "transactions": 4869,
+  "fraud_txns": 50,
+  "k": 25,
+  "precision_at_k": 1.0,
+  "recall_at_k": 0.5,
+  "false_positive_rate": 0.0,
+  "review_reduction": "99.5% of txns need no review"
+ },
+ "cases": [
+  {
+   "rank": 1,
+   "acct": "AC0171",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 8160,
+   "score": 1.0,
+   "reasons": [
+    "Amount 14x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 2,
+   "acct": "AC0141",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 9329,
+   "score": 0.992,
+   "reasons": [
+    "Amount 16x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "3 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 3,
+   "acct": "AC0071",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 5130,
+   "score": 0.989,
+   "reasons": [
+    "Amount 12x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 4,
+   "acct": "AC0282",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 3071,
+   "score": 0.989,
+   "reasons": [
+    "Amount 17x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 5,
+   "acct": "AC0372",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 7081,
+   "score": 0.989,
+   "reasons": [
+    "Amount 16x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 6,
+   "acct": "AC0136",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 7726,
+   "score": 0.989,
+   "reasons": [
+    "Amount 17x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 7,
+   "acct": "AC0058",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 6676,
+   "score": 0.988,
+   "reasons": [
+    "Amount 16x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 8,
+   "acct": "AC0071",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 4933,
+   "score": 0.988,
+   "reasons": [
+    "Amount 11x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 9,
+   "acct": "AC0171",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 4389,
+   "score": 0.986,
+   "reasons": [
+    "Amount 8x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 10,
+   "acct": "AC0148",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 4030,
+   "score": 0.985,
+   "reasons": [
+    "Amount 9x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 11,
+   "acct": "AC0136",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 6009,
+   "score": 0.984,
+   "reasons": [
+    "Amount 14x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 12,
+   "acct": "AC0148",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 4748,
+   "score": 0.984,
+   "reasons": [
+    "Amount 10x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 13,
+   "acct": "AC0071",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 3967,
+   "score": 0.984,
+   "reasons": [
+    "Amount 9x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 14,
+   "acct": "AC0071",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 4492,
+   "score": 0.984,
+   "reasons": [
+    "Amount 10x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 15,
+   "acct": "AC0176",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 10299,
+   "score": 0.984,
+   "reasons": [
+    "Amount 13x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 16,
+   "acct": "AC0085",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 2683,
+   "score": 0.978,
+   "reasons": [
+    "Amount 8x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "3 transactions within 1 hour",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 17,
+   "acct": "AC0365",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 3835,
+   "score": 0.978,
+   "reasons": [
+    "Amount 12x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 18,
+   "acct": "AC0282",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 2143,
+   "score": 0.977,
+   "reasons": [
+    "Amount 12x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 19,
+   "acct": "AC0025",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 2978,
+   "score": 0.974,
+   "reasons": [
+    "Amount 10x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 20,
+   "acct": "AC0025",
+   "device": "RINGDEV1",
+   "recipient": "MULE10",
+   "amount": 3050,
+   "score": 0.973,
+   "reasons": [
+    "Amount 10x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 21,
+   "acct": "AC0365",
+   "device": "RINGDEV0",
+   "recipient": "MULE01",
+   "amount": 2228,
+   "score": 0.973,
+   "reasons": [
+    "Amount 7x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 6 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 22,
+   "acct": "AC0324",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 7252,
+   "score": 0.946,
+   "reasons": [
+    "Amount 12x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 23,
+   "acct": "AC0192",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 8873,
+   "score": 0.944,
+   "reasons": [
+    "Amount 11x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 24,
+   "acct": "AC0324",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 6660,
+   "score": 0.944,
+   "reasons": [
+    "Amount 11x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 25,
+   "acct": "AC0190",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 6935,
+   "score": 0.938,
+   "reasons": [
+    "Amount 13x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 26,
+   "acct": "AC0122",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 10264,
+   "score": 0.937,
+   "reasons": [
+    "Amount 13x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 27,
+   "acct": "AC0332",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 4309,
+   "score": 0.935,
+   "reasons": [
+    "Amount 13x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 28,
+   "acct": "AC0190",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 5829,
+   "score": 0.933,
+   "reasons": [
+    "Amount 11x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 29,
+   "acct": "AC0332",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 3095,
+   "score": 0.929,
+   "reasons": [
+    "Amount 9x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 30,
+   "acct": "AC0122",
+   "device": "RINGDEV2",
+   "recipient": "MULE20",
+   "amount": 4690,
+   "score": 0.926,
+   "reasons": [
+    "Amount 6x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 5 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 31,
+   "acct": "AC0141",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 9766,
+   "score": 0.907,
+   "reasons": [
+    "Amount 17x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "3 transactions within 1 hour",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 32,
+   "acct": "AC0085",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 4701,
+   "score": 0.901,
+   "reasons": [
+    "Amount 13x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "3 transactions within 1 hour",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 33,
+   "acct": "AC0148",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 3692,
+   "score": 0.9,
+   "reasons": [
+    "Amount 8x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 34,
+   "acct": "AC0148",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 3513,
+   "score": 0.9,
+   "reasons": [
+    "Amount 8x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 35,
+   "acct": "AC0085",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 3147,
+   "score": 0.89,
+   "reasons": [
+    "Amount 9x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "3 transactions within 1 hour",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 36,
+   "acct": "AC0141",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 4177,
+   "score": 0.889,
+   "reasons": [
+    "Amount 7x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "3 transactions within 1 hour",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 37,
+   "acct": "AC0372",
+   "device": "RINGDEV1",
+   "recipient": "MULE11",
+   "amount": 4683,
+   "score": 0.887,
+   "reasons": [
+    "Amount 11x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "Recipient shared by 4 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 38,
+   "acct": "AC0192",
+   "device": "RINGDEV2",
+   "recipient": "MULE21",
+   "amount": 13373,
+   "score": 0.876,
+   "reasons": [
+    "Amount 16x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 3 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 39,
+   "acct": "AC0042",
+   "device": "RINGDEV2",
+   "recipient": "MULE21",
+   "amount": 9151,
+   "score": 0.875,
+   "reasons": [
+    "Amount 14x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 3 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  },
+  {
+   "rank": 40,
+   "acct": "AC0171",
+   "device": "RINGDEV0",
+   "recipient": "MULE00",
+   "amount": 6906,
+   "score": 0.864,
+   "reasons": [
+    "Amount 12x customer's typical spend",
+    "New / unrecognised device",
+    "International transfer",
+    "4 transactions within 1 hour",
+    "Recipient shared by 3 accounts",
+    "Device shared by 6 accounts"
+   ],
+   "label": "fraud"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+# One command: docker compose up -d
+# Postgres (all data) + Redpanda (Kafka-compatible stream)
+# + migrate (creates tables, then exits) + ingest (stream -> Postgres) + scorer (stream -> risk scores)
+# + trainer (retraining on request) + api + web
+x-backend: &backend
+  image: trace-backend
+  build: ./backend
+  environment: &backend-env
+    POSTGRES_URL: postgresql+psycopg://${POSTGRES_USER:-trace}:${POSTGRES_PASSWORD:-trace}@postgres:5432/${POSTGRES_DB:-trace}
+    KAFKA_BOOTSTRAP: redpanda:9092
+    KAFKA_TOPIC: ${KAFKA_TOPIC:-transactions}
+    MODELS_DIR: /srv/models
+  volumes: ["./models:/srv/models:ro"]
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trace}
+      POSTGRES_DB: ${POSTGRES_DB:-trace}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trace}"]
+      interval: 5s
+      retries: 10
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    command:
+      - redpanda start
+      - --overprovisioned --smp 1 --memory 512M --reserve-memory 0M
+      - --node-id 0 --check=false
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 10s
+      retries: 20
+
+  redpanda-init:   # creates the topics once Redpanda is healthy
+    image: redpandadata/redpanda:v24.2.7
+    depends_on: {redpanda: {condition: service_healthy}}
+    entrypoint: ["/bin/sh", "-c", "rpk -X brokers=redpanda:9092 topic create transactions transactions.dlq -p 3 || true"]
+    restart: "no"
+
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on: {postgres: {condition: service_healthy}}
+    restart: "no"
+
+  ingest:
+    <<: *backend
+    command: ["python", "-m", "app.ingest.cli", "consume"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redpanda-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+
+  scorer:   # waits quietly until a model has been trained
+    <<: *backend
+    command: ["python", "-m", "app.detection.cli", "stream"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redpanda-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+
+  trainer:  # retrains when an admin asks (Settings page) or weekly, if the admin turned that on
+    <<: *backend
+    command: ["python", "-m", "app.detection.cli", "trainer"]
+    environment:
+      <<: *backend-env
+      GROQ_API_KEY: ${GROQ_API_KEY:-}   # optional: lets the AI name emerging patterns
+      GROQ_MODEL: ${GROQ_MODEL:-}
+    volumes: ["./models:/srv/models"]   # the only service that may write new model versions
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    ports: ["127.0.0.1:8000:8000"]   # this computer only
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    image: trace-web
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+    depends_on: {api: {condition: service_healthy}}
+    ports: ["127.0.0.1:3000:3000"]   # this computer only
+    restart: unless-stopped
+
+volumes: {pgdata: {}}
