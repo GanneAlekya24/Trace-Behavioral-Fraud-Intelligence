@@ -11,6 +11,7 @@ from ..auth.users import User
 from ..detection.store import current_dir
 from ..detection.trainer import queue_run
 from ..detection.tuning import MAX_THRESHOLD, MIN_THRESHOLD, Schedule, alert_threshold, put_setting, retrain_schedule, threshold_table
+from ..settings import settings
 from .deps import Conn, at_least, viewer
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(viewer), Depends(at_least("admin"))])
@@ -71,6 +72,8 @@ def save_settings(body: SettingsIn, c: Conn, user: Admin) -> dict:
 
 @router.post("/retrain", response_model=TrainingRun)
 def retrain(c: Conn, user: Admin) -> dict:
+    if not settings.trainer_enabled:
+        raise HTTPException(409, "Retraining is not available on this hosted copy. Run TRACE with Docker to retrain.")
     run_id = queue_run(c, "button", user.user_id)
     if run_id is None:
         raise HTTPException(409, "A retraining run is already waiting or running")

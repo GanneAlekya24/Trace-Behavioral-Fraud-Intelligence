@@ -29,7 +29,7 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
   (await cookies()).set(SESSION_COOKIE, access_token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.COOKIE_SECURE === "true", // turn on when served over https
+    secure: process.env.VERCEL === "1" || process.env.COOKIE_SECURE === "true", // on when served over https
     path: "/",
     maxAge: expires_in,
   });

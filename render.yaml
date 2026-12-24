@@ -1,0 +1,27 @@
+# Render Blueprint: the TRACE API and its database, both on the free plan. Steps are in DEPLOY.md.
+databases:
+  - name: trace-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"   # same as docker-compose.yml, so the local data can be copied over
+
+services:
+  - type: web
+    name: trace-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerCommand: python -m app.serve
+    healthCheckPath: /health
+    envVars:
+      - key: POSTGRES_URL
+        fromDatabase: {name: trace-db, property: connectionString}
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY        # Render asks for it; needed only for the AI report
+        sync: false
+      - key: MODELS_DIR          # scorecard and settings of the current model, not the model itself
+        value: /srv/backend/model_card
+      - key: TRAINER_ENABLED     # the hosted copy has no trainer, scorer or stream
+        value: "false"

@@ -1,0 +1,42 @@
+{
+  "version": "v20261216-194050",
+  "split": {
+    "train_from": "2026-06-15T00:04:08",
+    "valid_from": "2026-09-08T00:00:00",
+    "labels_until": "2026-09-29T00:00:00",
+    "as_of": "2026-10-13T00:00:00"
+  },
+  "rows": {
+    "train": 155572,
+    "validation": 38651
+  },
+  "confirmed_fraud": {
+    "train": 968,
+    "validation": 291
+  },
+  "trees": 171,
+  "weights": {
+    "behavior": 0.15,
+    "graph": 0.15,
+    "model": 0.7
+  },
+  "raw_threshold": 45.622,
+  "validation_average_precision": 0.8164,
+  "top_features": {
+    "ip_accounts": 0.1895,
+    "txn_hops_to_fraud": 0.1763,
+    "ip_new": 0.1457,
+    "txn_24h": 0.0883,
+    "device_age_h": 0.0763,
+    "credit_used_7d": 0.0565,
+    "amt_z": 0.0404,
+    "channel_rarity": 0.0321,
+    "device_new": 0.0272,
+    "velocity_ratio": 0.0189,
+    "credit_used_24h": 0.0183,
+    "history_n": 0.0179,
+    "recipient_shared_device": 0.0155,
+    "amt_vs_income": 0.0111,
+    "hours_since_last": 0.0072
+  }
+}

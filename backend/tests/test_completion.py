@@ -11,6 +11,7 @@ from app.agents.patterns import CLUSTER_FEATURES, MATCH_FROM, PatternSignals, di
 from app.agents.triage import find_rings, ring_bonus
 from app.api import privacy
 from app.auth.users import save_user
+from app.settings import Settings, _postgres_url
 from app.detection.features import FEATURES
 from app.detection.trainer import queue_run, take_next
 from tests.test_cases import PW, client, engine, signed  # noqa: F401  (shared fixtures)
@@ -137,6 +138,19 @@ def test_admin_settings_and_retraining(client, engine):  # noqa: F811
         actions = {r[0] for r in c.execute(text("select action from audit_log where action in ('settings.update', 'model.retrain')"))}
     assert actions == {"settings.update", "model.retrain"}
     ada.put("/api/admin/settings", json=dict(alert_threshold=60, retrain_schedule="off"))
+
+
+@needs_db
+def test_hosted_copy_refuses_retraining(client, engine, monkeypatch):  # noqa: F811
+    monkeypatch.setattr("app.api.admin.settings", Settings(trainer_enabled=False))
+    res = signed(client, "ada").post("/api/admin/retrain")
+    assert res.status_code == 409 and "hosted copy" in res.json()["detail"]
+
+
+@pytest.mark.parametrize("given", ["postgres://u:p@h/d", "postgresql://u:p@h/d", "postgresql+psycopg://u:p@h/d"])
+def test_hosting_database_addresses_get_the_driver_name(monkeypatch, given):
+    monkeypatch.setenv("POSTGRES_URL", given)
+    assert _postgres_url() == "postgresql+psycopg://u:p@h/d"
 
 
 @needs_db

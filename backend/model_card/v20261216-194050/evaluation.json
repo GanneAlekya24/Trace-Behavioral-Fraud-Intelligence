@@ -1,0 +1,210 @@
+{
+  "transactions": 83950,
+  "fraud": 461,
+  "alert_threshold": 60.0,
+  "trace": {
+    "alerts": 419,
+    "fraud_caught": 408,
+    "false_alerts": 11,
+    "precision": 0.9737,
+    "recall": 0.885,
+    "false_positive_rate": 0.000132,
+    "precision_at_k": {
+      "50": 1.0,
+      "100": 1.0,
+      "200": 1.0,
+      "500": 0.844
+    }
+  },
+  "rules": {
+    "alerts": 1988,
+    "fraud_caught": 200,
+    "false_alerts": 1788,
+    "precision": 0.1006,
+    "recall": 0.4338,
+    "false_positive_rate": 0.021416,
+    "precision_at_k": {
+      "50": 1.0,
+      "100": 0.87,
+      "200": 0.825,
+      "500": 0.33
+    }
+  },
+  "trace_at_rules_volume": {
+    "alerts": 1988,
+    "fraud_caught": 451,
+    "false_alerts": 1537,
+    "precision": 0.2269,
+    "recall": 0.9783,
+    "false_positive_rate": 0.01841
+  },
+  "overlap": {
+    "both": {
+      "transactions": 197,
+      "amount": 6759335.44
+    },
+    "trace_only": {
+      "transactions": 211,
+      "amount": 683812.21
+    },
+    "rules_only": {
+      "transactions": 3,
+      "amount": 157830.52
+    },
+    "missed_by_both": {
+      "transactions": 50,
+      "amount": 666547.33
+    }
+  },
+  "scenarios": {
+    "account_takeover": {
+      "transactions": 74,
+      "trace_recall": 1.0,
+      "rules_recall": 1.0,
+      "campaigns": 21,
+      "trace_campaigns": 21,
+      "rules_campaigns": 21
+    },
+    "bust_out": {
+      "transactions": 129,
+      "trace_recall": 0.5891,
+      "rules_recall": 0.0388,
+      "campaigns": 8,
+      "trace_campaigns": 6,
+      "rules_campaigns": 4
+    },
+    "card_testing": {
+      "transactions": 152,
+      "trace_recall": 1.0,
+      "rules_recall": 0.7961,
+      "campaigns": 7,
+      "trace_campaigns": 7,
+      "rules_campaigns": 7
+    },
+    "device_farm": {
+      "transactions": 106,
+      "trace_recall": 1.0,
+      "rules_recall": 0.0,
+      "campaigns": 1,
+      "trace_campaigns": 1,
+      "rules_campaigns": 0
+    }
+  },
+  "false_alerts_by_kind": {
+    "bust_out_buildup": 9,
+    "normal": 2
+  },
+  "model_version": "v20261216-194050",
+  "test_from": "2026-10-13T00:00:00",
+  "test_to": "2026-11-27T23:57:48",
+  "early_backtest": {
+    "transactions": 81124,
+    "fraud": 884,
+    "alert_threshold": 60.0,
+    "trace": {
+      "alerts": 824,
+      "fraud_caught": 649,
+      "false_alerts": 175,
+      "precision": 0.7876,
+      "recall": 0.7342,
+      "false_positive_rate": 0.002181,
+      "precision_at_k": {
+        "50": 1.0,
+        "100": 0.99,
+        "200": 0.975,
+        "500": 0.93
+      }
+    },
+    "rules": {
+      "alerts": 1974,
+      "fraud_caught": 229,
+      "false_alerts": 1745,
+      "precision": 0.116,
+      "recall": 0.259,
+      "false_positive_rate": 0.021747,
+      "precision_at_k": {
+        "50": 0.98,
+        "100": 0.86,
+        "200": 0.845,
+        "500": 0.352
+      }
+    },
+    "trace_at_rules_volume": {
+      "alerts": 1974,
+      "fraud_caught": 822,
+      "false_alerts": 1152,
+      "precision": 0.4164,
+      "recall": 0.9299,
+      "false_positive_rate": 0.014357
+    },
+    "overlap": {
+      "both": {
+        "transactions": 221,
+        "amount": 9027019.41
+      },
+      "trace_only": {
+        "transactions": 428,
+        "amount": 1129797.22
+      },
+      "rules_only": {
+        "transactions": 8,
+        "amount": 167191.4
+      },
+      "missed_by_both": {
+        "transactions": 227,
+        "amount": 1158286.81
+      }
+    },
+    "scenarios": {
+      "account_takeover": {
+        "transactions": 84,
+        "trace_recall": 1.0,
+        "rules_recall": 1.0,
+        "campaigns": 25,
+        "trace_campaigns": 25,
+        "rules_campaigns": 25
+      },
+      "bust_out": {
+        "transactions": 138,
+        "trace_recall": 0.0942,
+        "rules_recall": 0.0652,
+        "campaigns": 9,
+        "trace_campaigns": 5,
+        "rules_campaigns": 4
+      },
+      "card_testing": {
+        "transactions": 135,
+        "trace_recall": 1.0,
+        "rules_recall": 0.8222,
+        "campaigns": 6,
+        "trace_campaigns": 6,
+        "rules_campaigns": 6
+      },
+      "device_farm": {
+        "transactions": 484,
+        "trace_recall": 0.7748,
+        "rules_recall": 0.0,
+        "campaigns": 2,
+        "trace_campaigns": 2,
+        "rules_campaigns": 0
+      },
+      "mule_ring": {
+        "transactions": 43,
+        "trace_recall": 0.9767,
+        "rules_recall": 0.5814,
+        "campaigns": 2,
+        "trace_campaigns": 2,
+        "rules_campaigns": 1
+      }
+    },
+    "false_alerts_by_kind": {
+      "normal": 175
+    },
+    "test_from": "2026-08-30T00:00:00",
+    "test_to": "2026-10-13T00:00:00",
+    "confirmed_fraud_for_training": {
+      "train": 86,
+      "validation": 456
+    }
+  }
+}
